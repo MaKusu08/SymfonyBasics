@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+<style>
+    body { font-family: 'Poppins', sans-serif; background: #222; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+    .card { background: #333; padding: 2rem 3rem; border-radius: 12px; text-align: center; max-width: 400px; width: 90%; }
+</style>
+
+<div class="card">
+    {% if is_granted('ROLE_ADMIN') %}
+        <h1>Welcome, Admin!</h1>
+        <p>You are logged in as <strong>Admin</strong>. You have full access.</p>
+    {% elseif is_granted('ROLE_USER') %}
+        <h1>Welcome, User!</h1>
+        <p>You are logged in as <strong>Regular User</strong>. Limited access granted.</p>
+    {% else %}
+        <h1>Welcome, Guest!</h1>
+        <p>You are not logged in.</p>
+    {% endif %}
+</div>
+{% endblock %}
+    

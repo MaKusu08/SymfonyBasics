@@ -2,13 +2,21 @@ security:
     role_hierarchy:
         ROLE_ADMIN: ROLE_USER
 
+       
+       
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+
     providers:
         in_memory:
             memory:
                 users:
+                    admin:
+                        password: '$2y$13$gA6x3atfzucmw80pErEJve9m/8ublpxFMOcOE.MbUYJdsTiOvMoY2'
+                        roles: ['ROLE_ADMIN']
                     user:
-                        # password = "password"
-                        password: '$2y$13$uC9pA1tVR9HLZpR44eRMLO1v7o7e6O3Rjv5GQ0ErXkP9LzAVy/gXW'
+                        password: '$2y$13$gA6x3atfzucmw80pErEJve9m/8ublpxFMOcOE.MbUYJdsTiOvMoY2'
                         roles: ['ROLE_USER']
 
     firewalls:
@@ -19,8 +27,8 @@ security:
         main:
             lazy: true
             provider: in_memory
-           # Enables browser popup login for testing
-            # no 'anonymous' needed — it’s automatic now
+            http_basic: ~
 
     access_control:
         - { path: ^/dashboard, roles: ROLE_USER }
+        - { path: ^/dashboard, roles: ROLE_ADMIN }

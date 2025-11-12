@@ -5,12 +5,16 @@ namespace App\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class DashboardController extends AbstractController
 {
     #[Route('/dashboard', name: 'app_dashboard')]
+    #[IsGranted('ROLE_USER')]
     public function index(): Response
     {
-        return new Response('<h1>Welcome to the Dashboard!</h1><p>This page is protected.</p>');
+        return $this->render('dashboard/index.html.twig', [
+            'user' => $this->getUser(),
+        ]);
     }
 }
